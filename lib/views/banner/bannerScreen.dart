@@ -211,7 +211,7 @@ class _BannerScreenState extends State<BannerScreen> {
       appBar: AppBar(
         title: Text(
           "Banner Screen",
-          style: TextStyle(fontSize:24, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize:24, fontWeight: FontWeight.bold, color: Colors.white),
         ),
         foregroundColor: Colors.black,
         backgroundColor: Colors.orangeAccent.shade400
@@ -340,7 +340,8 @@ class _BannerScreenState extends State<BannerScreen> {
             bottom: 80,
             right: 20,
             child: FloatingActionButton(
-              backgroundColor: Colors.blue.shade200,
+              foregroundColor: Colors.white,
+              backgroundColor: Colors.orangeAccent.shade200,
               onPressed: () {
                 _openFilePicker();
               },

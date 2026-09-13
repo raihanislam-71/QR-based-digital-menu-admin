@@ -14,6 +14,7 @@ class BannerUploadScreen extends StatefulWidget {
 class _BannerUploadScreenState extends State<BannerUploadScreen> {
   late TextEditingController _nameController;
 
+  @override
   void didChangeDependencies(){
     super.didChangeDependencies();
 
@@ -21,7 +22,7 @@ class _BannerUploadScreenState extends State<BannerUploadScreen> {
     _nameController = TextEditingController(text: selectedFile.files.first.name);
   }
 
-
+  @override
   void dispose(){
     _nameController.dispose();
     super.dispose();
