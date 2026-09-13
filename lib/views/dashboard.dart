@@ -349,11 +349,10 @@ void _playNotificationSound() async {
       appBar: AppBar(
         title: Text(
           "Admin Dashboard",
-          style: TextStyle(fontSize:24, fontWeight: FontWeight.bold, color: Colors.white),
+          style: TextStyle(fontSize:24, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         foregroundColor: Colors.black,
-        backgroundColor: Colors.orangeAccent.shade400,
       ),
       backgroundColor: Colors.blueGrey.shade50,
 

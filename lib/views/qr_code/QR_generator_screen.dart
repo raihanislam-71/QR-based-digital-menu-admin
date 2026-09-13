@@ -51,7 +51,7 @@ class _QrGeneratorScreenState extends State<QrGeneratorScreen> {
       appBar: AppBar(
         title: Text(
           "QR Generator Screen",
-          style: TextStyle(fontSize:24, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize:24, fontWeight: FontWeight.bold, color: Colors.white),
         ),
         foregroundColor: Colors.black,
         backgroundColor: Colors.blue.shade300
@@ -64,34 +64,38 @@ class _QrGeneratorScreenState extends State<QrGeneratorScreen> {
             const SizedBox(height: 70),
             SizedBox(
               width: MediaQuery.of(context).size.width * 0.9,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Text("Table Number :",style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),),
-                  SizedBox(
-                    width: 250,
-                    child: TextField(
-                      controller: tableNumber,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        hintText: "Enter Table Number",
-                        border: OutlineInputBorder(),
+              child: Expanded(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Text("Table Number : ",style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),),
+                    Expanded(
+                      child: SizedBox(
+                        width: 250,
+                        child: TextField(
+                          controller: tableNumber,
+                          keyboardType: TextInputType.number,
+                          decoration: const InputDecoration(
+                            hintText: "Enter Table Number",
+                            border: OutlineInputBorder(),
+                          ),
+                          onChanged: (value) {
+                            setState(() {
+                              if (value.isNotEmpty) {
+                                qrData = "https://digitalmanu.com?table=$value";
+                              } else {
+                                qrData = "";
+                              }
+                            });
+                          },
+                        ),
                       ),
-                      onChanged: (value) {
-                        setState(() {
-                          if (value.isNotEmpty) {
-                            qrData = "https://digitalmanu.com?table=$value";
-                          } else {
-                            qrData = "";
-                          }
-                        });
-                      },
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-            SizedBox(height: 80,),
+            SizedBox(height: 70,),
             Text("Generate QR Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30),),
             SizedBox(height: 50),
             RepaintBoundary(

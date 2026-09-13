@@ -1,4 +1,3 @@
-
 import 'dart:ui';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:digital_manu_admin_panal/views/coupon/coupon_add.dart';
@@ -135,10 +134,10 @@ class _CouponPageState extends State<CouponPage> {
       appBar: AppBar(
         title: Text(
           "Coupon offer",
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold,color: Colors.white),
         ),
         foregroundColor: Colors.black,
-        backgroundColor: Colors.grey.shade50,
+        backgroundColor: Colors.lightBlue.shade300,
       ),
       backgroundColor: Colors.grey.shade50,
 
