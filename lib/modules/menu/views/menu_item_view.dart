@@ -2,8 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/config/app_colors.dart';
-import '../../../core/config/app_text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/app_custom_bar.dart';
+import '../../../core/widgets/app_primary_fab.dart';
 import '../controllers/menu_controller.dart';
 import '../models/menu_item_model.dart';
 import '../widgets/menu_category_bar.dart';
@@ -16,10 +17,9 @@ class MenuItemView extends GetView<MenuItemController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Menu Screen', style: AppTextStyles.appBarTitleWhite),
-        foregroundColor: AppColors.black,
-        backgroundColor: AppColors.orangeAppBar,
+      appBar: const AppCustomBar(
+        title: 'Menu Screen',
+        leadingIcon: Icons.restaurant_menu_rounded,
       ),
       backgroundColor: AppColors.scaffoldBg,
       body: ResponsiveHelper.centeredBody(
@@ -94,13 +94,10 @@ class MenuItemView extends GetView<MenuItemController> {
                     ),
                   ),
                   Positioned(
-                    bottom: 80,
+                    bottom: 85,
                     right: 20,
-                    child: FloatingActionButton(
-                      foregroundColor: AppColors.white,
-                      backgroundColor: AppColors.orangeFab,
+                    child: AppPrimaryFab(
                       onPressed: controller.pickAndOpenAdd,
-                      child: const Icon(Icons.add),
                     ),
                   ),
                 ],

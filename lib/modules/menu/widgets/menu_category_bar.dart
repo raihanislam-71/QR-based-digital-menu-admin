@@ -31,7 +31,7 @@ class MenuCategoryBar extends StatelessWidget {
               margin: const EdgeInsets.only(right: 10),
               padding: const EdgeInsets.symmetric(horizontal: 20),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.orange : AppColors.white,
+                color: isSelected ? AppColors.primaryOrange : AppColors.white,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: const [
                   BoxShadow(color: Colors.black12, blurRadius: 4),

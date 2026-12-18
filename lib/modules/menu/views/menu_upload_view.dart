@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../core/config/app_colors.dart';
 import '../../../core/config/app_text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/app_custom_bar.dart';
 import '../controllers/menu_controller.dart';
 
 class MenuUploadView extends GetView<MenuItemController> {
@@ -47,11 +48,11 @@ class MenuUploadView extends GetView<MenuItemController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Manu Upload', style: AppTextStyles.appBarTitle),
-        backgroundColor: AppColors.lightBlueBtn,
+      appBar: const AppCustomBar(
+        title: 'Manu Upload',
+        leadingIcon: Icons.fastfood_rounded,
       ),
-      backgroundColor: AppColors.lightGreyBg,
+      backgroundColor: AppColors.scaffoldBg,
       body: ResponsiveHelper.centeredBody(
         context: context,
         maxWidth: 650,
@@ -129,7 +130,8 @@ class MenuUploadView extends GetView<MenuItemController> {
                     Expanded(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.lightBlueBtn,
+                          backgroundColor: AppColors.secondaryBtnBg,
+                          foregroundColor: AppColors.couponCardBg,
                         ),
                         onPressed: () => Get.back(),
                         child: const Text('Cancle',
@@ -141,8 +143,8 @@ class MenuUploadView extends GetView<MenuItemController> {
                       child: Obx(
                         () => ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.lightBlueBtn,
-                            foregroundColor: AppColors.black,
+                            backgroundColor: AppColors.primaryOrange,
+                            foregroundColor: AppColors.white,
                             textStyle: const TextStyle(fontSize: 18),
                           ),
                           onPressed: controller.isSubmitting.value

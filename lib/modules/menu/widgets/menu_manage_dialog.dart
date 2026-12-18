@@ -49,7 +49,7 @@ class MenuManageDialog extends StatelessWidget {
               children: [
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryBlueDark,
+                    backgroundColor: AppColors.primaryOrange,
                   ),
                   onPressed: () {
                     Get.back();
@@ -63,7 +63,7 @@ class MenuManageDialog extends StatelessWidget {
                 ),
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryBlueDark,
+                    backgroundColor: AppColors.redError,
                   ),
                   onPressed: () {
                     Get.back();
