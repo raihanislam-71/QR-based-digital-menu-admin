@@ -4,6 +4,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/config/app_colors.dart';
 import '../../../core/config/app_text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/app_custom_bar.dart';
 import '../controllers/qr_generator_controller.dart';
 
 class QrGeneratorView extends GetView<QrGeneratorController> {
@@ -12,11 +13,9 @@ class QrGeneratorView extends GetView<QrGeneratorController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('QR Generator Screen',
-            style: AppTextStyles.appBarTitleWhite),
-        foregroundColor: AppColors.black,
-        backgroundColor: AppColors.primaryBlue,
+      appBar: const AppCustomBar(
+        title: 'QR Generator Screen',
+        leadingIcon: Icons.qr_code_2_rounded,
       ),
       backgroundColor: AppColors.scaffoldBg,
       body: ResponsiveHelper.centeredBody(
@@ -114,7 +113,7 @@ class QrGeneratorView extends GetView<QrGeneratorController> {
                       icon: const Icon(Icons.share),
                       label: const Text('Share QR Code'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryBlueDark,
+                        backgroundColor: AppColors.primaryOrange,
                         foregroundColor: AppColors.white,
                         padding: const EdgeInsets.symmetric(
                             horizontal: 30, vertical: 15),

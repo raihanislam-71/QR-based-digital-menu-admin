@@ -70,12 +70,13 @@ class _ProcessOrderDialogState extends State<ProcessOrderDialog> {
             Expanded(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryBlue,
+                  backgroundColor: AppColors.secondaryBtnBg,
+                  foregroundColor: AppColors.couponCardBg,
                 ),
                 onPressed: () => Get.back(),
                 child: const Text(
                   'Cancel',
-                  style: TextStyle(color: AppColors.white),
+                  style: TextStyle(color: AppColors.couponCardBg),
                 ),
               ),
             ),
@@ -83,7 +84,7 @@ class _ProcessOrderDialogState extends State<ProcessOrderDialog> {
             Expanded(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryBlue,
+                  backgroundColor: AppColors.primaryOrange,
                 ),
                 onPressed: () {
                   widget.onConfirm(

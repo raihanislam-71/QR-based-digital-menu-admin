@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/config/app_colors.dart';
-import '../../../core/config/app_text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/app_custom_bar.dart';
 import '../controllers/dashboard_controller.dart';
 import '../models/order_model.dart';
 import '../widgets/order_card.dart';
@@ -15,10 +15,9 @@ class DashboardView extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Admin Dashboard', style: AppTextStyles.appBarTitle),
-        centerTitle: true,
-        foregroundColor: AppColors.black,
+      appBar: const AppCustomBar(
+        title: 'Admin Dashboard',
+        leadingIcon: Icons.dashboard_rounded,
       ),
       backgroundColor: AppColors.scaffoldBg,
       body: ResponsiveHelper.centeredBody(

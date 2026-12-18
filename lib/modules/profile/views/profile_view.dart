@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../core/config/app_colors.dart';
 import '../../../core/config/app_text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/app_custom_bar.dart';
 import '../controllers/profile_controller.dart';
 import '../widgets/profile_menu_tile.dart';
 
@@ -12,10 +13,9 @@ class ProfileView extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profile', style: AppTextStyles.appBarTitle),
-        centerTitle: true,
-        backgroundColor: AppColors.scaffoldBg,
+      appBar: const AppCustomBar(
+        title: 'Profile',
+        leadingIcon: Icons.person_rounded,
       ),
       backgroundColor: AppColors.scaffoldBg,
       bottomNavigationBar: Padding(
@@ -23,7 +23,7 @@ class ProfileView extends GetView<ProfileController> {
         child: ElevatedButton(
           onPressed: controller.signOut,
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primaryBlueDark,
+            backgroundColor: AppColors.primaryOrange,
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
