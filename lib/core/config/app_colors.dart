@@ -7,7 +7,7 @@ class AppColors {
   static const Color primaryOrange = Color(0xFFFF9100); // orangeAccent.shade400
   static const Color fabOrange = Color(0xFFFFAB40); // softer orangeAccent.shade200
   static const Color secondaryBtnBg = Color(0xFFE0E0E0);
-  static const Color scaffoldBg = Color(0xFFECEFF1); // blueGrey.shade50
+  static const Color scaffoldBg = Color(0xFFFCFAF5); // lighter warm cream
   static const Color lightGreyBg = Color(0xFFFAFAFA); // grey.shade50
   static const Color formBg = Color(0xFFF5F5F5); // grey.shade100
   static const Color placeholderBg = Color(0xFFEEEEEE); // grey.shade200

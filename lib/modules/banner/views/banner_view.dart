@@ -45,10 +45,10 @@ class BannerView extends GetView<BannerController> {
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: ResponsiveHelper.gridCrossAxisCount(context),
                     childAspectRatio: 1,
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 8,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
                   ),
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(10),
                   itemCount: docs.length,
                   itemBuilder: (context, index) {
                     final banner = BannerModel.fromFirestore(docs[index]);
