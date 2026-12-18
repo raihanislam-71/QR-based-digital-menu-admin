@@ -2,10 +2,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/config/app_colors.dart';
-import '../../../core/config/app_text_styles.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/widgets/app_confirm_dialog.dart';
+import '../../../core/widgets/app_custom_bar.dart';
+import '../../../core/widgets/app_primary_fab.dart';
 import '../controllers/coupon_controller.dart';
 import '../models/coupon_model.dart';
 import '../widgets/coupon_card.dart';
@@ -16,12 +17,11 @@ class CouponView extends GetView<CouponController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Coupon offer', style: AppTextStyles.appBarTitleWhite),
-        foregroundColor: AppColors.black,
-        backgroundColor: AppColors.lightBlueAppBar,
+      appBar: const AppCustomBar(
+        title: 'Coupon offer',
+        leadingIcon: Icons.confirmation_num_rounded,
       ),
-      backgroundColor: AppColors.lightGreyBg,
+      backgroundColor: AppColors.scaffoldBg,
       body: ResponsiveHelper.centeredBody(
         context: context,
         child: Stack(
@@ -63,19 +63,11 @@ class CouponView extends GetView<CouponController> {
               },
             ),
             Positioned(
-              bottom: 100,
-              right: 30,
-              child: FloatingActionButton.extended(
-                backgroundColor: AppColors.primaryBlue,
+              bottom: 85,
+              right: 20,
+              child: AppPrimaryFab(
+                label: 'Add New',
                 onPressed: () => Get.toNamed(AppRoutes.couponAdd),
-                icon: const Icon(Icons.add, color: AppColors.white),
-                label: const Text(
-                  'Add New',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
               ),
             ),
           ],

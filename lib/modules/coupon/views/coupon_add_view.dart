@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../core/config/app_colors.dart';
 import '../../../core/config/app_text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/app_custom_bar.dart';
 import '../controllers/coupon_controller.dart';
 import '../widgets/coupon_form_fields.dart';
 
@@ -12,11 +13,11 @@ class CouponAddView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Coupon add', style: AppTextStyles.appBarTitle),
-        backgroundColor: AppColors.formBg,
+      appBar: const AppCustomBar(
+        title: 'Coupon add',
+        leadingIcon: Icons.local_offer_rounded,
       ),
-      backgroundColor: AppColors.formBg,
+      backgroundColor: AppColors.scaffoldBg,
       body: ResponsiveHelper.centeredBody(
         context: context,
         maxWidth: 650,
@@ -37,18 +38,20 @@ class CouponAddView extends StatelessWidget {
                       Expanded(
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryBlue,
+                            backgroundColor: AppColors.secondaryBtnBg,
+                            foregroundColor: AppColors.couponCardBg,
                           ),
                           onPressed: controller.clearForm,
                           child: const Text('Cancel',
-                              style: AppTextStyles.buttonWhite),
+                              style: AppTextStyles.buttonBlack),
                         ),
                       ),
                       const SizedBox(width: 50),
                       Expanded(
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryBlue,
+                            backgroundColor: AppColors.primaryOrange,
+                            foregroundColor: AppColors.white,
                           ),
                           onPressed: controller.uploadCoupon,
                           child: const Text('Upload',

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../core/config/app_colors.dart';
 import '../../../core/config/app_text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/app_custom_bar.dart';
 import '../controllers/banner_controller.dart';
 
 class BannerUploadView extends GetView<BannerController> {
@@ -31,9 +32,9 @@ class BannerUploadView extends GetView<BannerController> {
     final labelStyle = const TextStyle(fontSize: 18, fontWeight: FontWeight.bold);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Upload Screen', style: AppTextStyles.appBarTitle),
-        backgroundColor: AppColors.primaryBlue,
+      appBar: const AppCustomBar(
+        title: 'Upload Screen',
+        leadingIcon: Icons.cloud_upload_rounded,
       ),
       backgroundColor: AppColors.scaffoldBg,
       body: ResponsiveHelper.centeredBody(
@@ -78,7 +79,8 @@ class BannerUploadView extends GetView<BannerController> {
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.lightBlueBtn,
+                        backgroundColor: AppColors.secondaryBtnBg,
+                        foregroundColor: AppColors.couponCardBg,
                       ),
                       onPressed: () => Get.back(),
                       child: const Text('Cancle', style: AppTextStyles.buttonBlack),
@@ -89,7 +91,8 @@ class BannerUploadView extends GetView<BannerController> {
                     child: Obx(
                       () => ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.lightBlueBtn,
+                          backgroundColor: AppColors.primaryOrange,
+                          foregroundColor: AppColors.white,
                         ),
                         onPressed: controller.isUploading.value
                             ? null
@@ -98,9 +101,12 @@ class BannerUploadView extends GetView<BannerController> {
                             ? const SizedBox(
                                 height: 20,
                                 width: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.white,
+                                ),
                               )
-                            : const Text('Upload', style: AppTextStyles.buttonBlack),
+                            : const Text('Upload', style: AppTextStyles.buttonWhite),
                       ),
                     ),
                   ),
