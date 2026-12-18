@@ -5,6 +5,7 @@ class AppColors {
 
   static const Color seedColor = Colors.orangeAccent;
   static const Color primaryOrange = Color(0xFFFF9100); // orangeAccent.shade400
+  static const Color fabOrange = Color(0xFFFFAB40); // softer orangeAccent.shade200
   static const Color secondaryBtnBg = Color(0xFFE0E0E0);
   static const Color scaffoldBg = Color(0xFFECEFF1); // blueGrey.shade50
   static const Color lightGreyBg = Color(0xFFFAFAFA); // grey.shade50
@@ -41,6 +42,9 @@ class AppColors {
 
   // Coupon colors
   static const Color couponCardBg = Color(0xFF212121);
+  static const Color couponLightCardBg = Color(0xFFFAF8F2);
+  static const Color couponLightCardBorder = Color(0xFFE6E1D6);
+  static const Color couponTitleDark = Color(0xFF1B3B2B);
   static const Color couponCodeText = Color(0xFF8C9EFF);
   static const Color chipAllUserBg = Color(0xFFE8EAF6);
   static const Color chipAllUserText = Color(0xFF3F51B5);

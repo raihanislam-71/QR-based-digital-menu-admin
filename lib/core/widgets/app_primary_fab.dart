@@ -21,7 +21,7 @@ class AppPrimaryFab extends StatelessWidget {
 
     if (label != null) {
       return FloatingActionButton.extended(
-        backgroundColor: AppColors.primaryOrange,
+        backgroundColor: AppColors.fabOrange,
         foregroundColor: AppColors.white,
         elevation: 4,
         shape: shape,
@@ -38,7 +38,7 @@ class AppPrimaryFab extends StatelessWidget {
     }
 
     return FloatingActionButton(
-      backgroundColor: AppColors.primaryOrange,
+      backgroundColor: AppColors.fabOrange,
       foregroundColor: AppColors.white,
       elevation: 4,
       shape: shape,
